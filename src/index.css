@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Condensed', 'Roboto', sans-serif;
+  --color-ink-950: #1b1a23;
+  --color-ink-900: #23222c;
+  --color-ink-800: #2c2b37;
+  --color-ink-700: #383746;
+  --color-ink-600: #4a4959;
+  --color-ink-500: #6a6980;
+  --color-gold-300: #fbdc8a;
+  --color-gold-400: #f7c85c;
+  --color-gold-500: #eab039;
+  --color-gold-600: #c88f1c;
+  --color-brand-blue: #2a6fc0;
+  --color-brand-red: #d23a35;
+  --color-logout: #f0587b;
+  --color-mute: #a3a1b5;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-ink-900);
+    color: #ecebf3;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+  input[type='file'] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes scanline {
+  0% { top: 6%; }
+  100% { top: 92%; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
