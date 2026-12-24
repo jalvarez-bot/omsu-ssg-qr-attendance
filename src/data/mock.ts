@@ -4,20 +4,20 @@ export const COURSES = ['BSIT', 'BSED', 'BSBA', 'BSCS', 'BSHM']
 
 const first = ['Maria', 'Jose', 'Angel', 'Mark', 'Ana', 'Paolo', 'Kristine', 'Miguel', 'Jasmine', 'Carlo', 'Bianca', 'Ronnie', 'Lea', 'Dennis', 'Cheska', 'Joshua', 'Trisha', 'Allan', 'Nicole', 'Kevin']
 const last = ['Santos', 'Reyes', 'Garcia', 'Mendoza', 'Ramos', 'Aquino', 'Bautista', 'Navarro', 'Castillo', 'Flores', 'Villanueva', 'Domingo', 'Salazar', 'Pascual', 'Manalo', 'Soriano']
-const yearPrefix = [0, 2025, 2024, 2023, 2022]
+const yearPrefix = ['', '25', '24', '23', '22']
 
 export const seedStudents: Student[] = Array.from({ length: 64 }, (_, i) => {
   const year = (i % 4) + 1
   const letter = ['A', 'B'][(i >> 2) % 2]
   const base = {
-    id: `${yearPrefix[year]}-${String(100 + i * 3).padStart(5, '0')}`,
+    id: `${yearPrefix[year]}-1-${String(100 + i * 3).padStart(5, '0')}`,
     fullName: `${first[i % 20]} ${last[(i * 7) % 16]}`,
     course: letter === 'A' ? 'BSIT' : 'BSBA',
     year,
     section: `${year}${letter}`,
     qrVersion: 1,
   }
-  return i === 2 ? { ...base, id: '2023-00123', fullName: 'Juan Dela Cruz', course: 'BSIT', year: 3, section: '3A' } : base
+  return i === 2 ? { ...base, id: '23-1-00123', fullName: 'Juan Dela Cruz', course: 'BSIT', year: 3, section: '3A' } : base
 })
 
 export const seedAccounts: Account[] = [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fmtDuration, ordinal, sectionLabel, slug } from './format'
+import { fmtDuration, ordinal, sectionLabel, slug, STUDENT_ID_RE } from './format'
 
 describe('format helpers', () => {
   it('formats durations', () => {
@@ -18,5 +18,14 @@ describe('format helpers', () => {
   })
   it('makes filename-safe slugs', () => {
     expect(slug('SSG General Assembly!')).toBe('SSG_General_Assembly')
+  })
+  it('accepts school IDs in the YY-N-NNNNN format', () => {
+    expect(STUDENT_ID_RE.test('24-1-02706')).toBe(true)
+    expect(STUDENT_ID_RE.test('25-2-00001')).toBe(true)
+  })
+  it('rejects malformed IDs and the old 4-digit-year format', () => {
+    for (const bad of ['2024-02706', '24-1-2706', '24-12-02706', '24-1-027066', '24_1_02706', ' 24-1-02706', '24-1-0270a', '']) {
+      expect(STUDENT_ID_RE.test(bad)).toBe(false)
+    }
   })
 })

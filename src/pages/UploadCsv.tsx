@@ -4,11 +4,11 @@ import { CheckCircle2, Download, FileSpreadsheet, UploadCloud } from 'lucide-rea
 import { useToast } from '../components/Toast'
 import { Badge, Button, Card, ConfirmDialog, DataTable, ErrorState, PageHeader } from '../components/ui'
 import { useStore } from '../store/AppStore'
-import { downloadBlob, ordinal } from '../utils/format'
+import { downloadBlob, ordinal, STUDENT_ID_EXAMPLE, STUDENT_ID_FORMAT, STUDENT_ID_RE } from '../utils/format'
 
 const REQUIRED = ['student_id', 'full_name', 'year_level', 'section']
-const TEMPLATE = 'student_id,full_name,year_level,section\n2025-00501,Juan Dela Cruz,1,1A\n2024-00502,Maria Santos,2,2B\n'
-const SAMPLE = 'student_id,full_name,year_level,section\n2025-00601,Liza Ferrer,1,1A\n2024-00602,Ben Torres,2,2B\n2023-00123,Duplicate Existing,3,3A\n2022-0603,Bad Id Student,4,4A\n2023-00604,,3,3B\n2025-00605,Rico Lim,7,1A\n'
+const TEMPLATE = 'student_id,full_name,year_level,section\n25-1-00501,Juan Dela Cruz,1,1A\n24-1-00502,Maria Santos,2,2B\n'
+const SAMPLE = 'student_id,full_name,year_level,section\n25-1-00601,Liza Ferrer,1,1A\n24-1-00602,Ben Torres,2,2B\n23-1-00123,Duplicate Existing,3,3A\n22-1-0603,Bad Id Student,4,4A\n23-1-00604,,3,3B\n25-1-00605,Rico Lim,7,1A\n'
 
 interface Row { line: number; id: string; name: string; year: number; section: string; errors: string[] }
 
@@ -41,7 +41,7 @@ export function UploadCsv() {
           const id = (r.student_id ?? '').trim(), name = (r.full_name ?? '').trim(), section = (r.section ?? '').trim().toUpperCase()
           const year = parseYear(r.year_level ?? '')
           const errors: string[] = []
-          if (!/^\d{4}-\d{5}$/.test(id)) errors.push('Student ID must be YYYY-NNNNN')
+          if (!STUDENT_ID_RE.test(id)) errors.push(`Student ID must be ${STUDENT_ID_FORMAT} (e.g. ${STUDENT_ID_EXAMPLE})`)
           else if (existing.has(id)) errors.push('Student ID already exists')
           else if (seen.has(id)) errors.push('Duplicate ID in file')
           if (!name) errors.push('Full name is required')

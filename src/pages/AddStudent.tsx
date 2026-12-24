@@ -6,7 +6,7 @@ import { Button, Card, Field, Input, Modal, PageHeader, Select } from '../compon
 import { COURSES } from '../data/mock'
 import { useStore } from '../store/AppStore'
 import type { Student } from '../types'
-import { ordinal, sectionLabel } from '../utils/format'
+import { ordinal, sectionLabel, STUDENT_ID_EXAMPLE, STUDENT_ID_FORMAT, STUDENT_ID_RE } from '../utils/format'
 import { payloadFor } from '../utils/qr'
 
 const empty = { id: '', fullName: '', course: '', year: '', section: '' }
@@ -24,7 +24,7 @@ export function AddStudent() {
     e.preventDefault()
     const er: Record<string, string> = {}
     if (!f.id.trim()) er.id = 'Student ID is required.'
-    else if (!/^\d{4}-\d{5}$/.test(f.id.trim())) er.id = 'Use the format YYYY-NNNNN (e.g. 2024-00123).'
+    else if (!STUDENT_ID_RE.test(f.id.trim())) er.id = `Use the school ID format ${STUDENT_ID_FORMAT} (e.g. ${STUDENT_ID_EXAMPLE}).`
     if (f.fullName.trim().length < 3) er.fullName = 'Enter the student’s full name.'
     if (!f.course) er.course = 'Select a course/program.'
     if (!f.year) er.year = 'Select a year level.'
@@ -43,7 +43,7 @@ export function AddStudent() {
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <Card title="Student Registration">
           <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
-            <Field label="Student ID" error={errors.id} hint="e.g. 2024-00123"><Input value={f.id} onChange={(e) => set('id', e.target.value)} invalid={!!errors.id} placeholder="2024-00123" /></Field>
+            <Field label="Student ID" error={errors.id} hint={`e.g. ${STUDENT_ID_EXAMPLE}`}><Input value={f.id} onChange={(e) => set('id', e.target.value)} invalid={!!errors.id} placeholder={STUDENT_ID_EXAMPLE} /></Field>
             <Field label="Full Name" error={errors.fullName}><Input value={f.fullName} onChange={(e) => set('fullName', e.target.value)} invalid={!!errors.fullName} placeholder="Juan Dela Cruz" /></Field>
             <Field label="Course / Program" error={errors.course}>
               <Select value={f.course} onChange={(e) => set('course', e.target.value)} invalid={!!errors.course}><option value="">Select course</option>{COURSES.map((c) => <option key={c}>{c}</option>)}</Select>

@@ -29,3 +29,8 @@ export function downloadBlob(blob: Blob, name: string) {
 }
 
 export const slug = (s: string) => s.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '')
+
+/** School ID format YY-N-NNNNN, e.g. 24-1-02706. Keep in sync with the students_student_id_check database constraint. */
+export const STUDENT_ID_RE = /^\d{2}-\d-\d{5}$/
+export const STUDENT_ID_EXAMPLE = '24-1-02706'
+export const STUDENT_ID_FORMAT = 'YY-N-NNNNN'
